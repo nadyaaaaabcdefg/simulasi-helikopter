@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<!-- saved from url=(0137)file:///C:/Users/vaneza/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/Folder%20Baru/Simulasi%20dinamo%20helikopter.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Dua Dinamo Helikopter - Komponen Lengkap</title>
+    <script src="./Simulasi Dua Dinamo Helikopter - Komponen Lengkap_files/chart.js.download"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: #4bcffa;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .simulation-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 1200px) {
+            .simulation-area {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffdd59;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 15px 0;
+            color: #4bcffa;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            color: #ffdd59;
+        }
+        
+        /* Panel Helikopter */
+        .helicopter-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .helicopter-model {
+            position: relative;
+            width: 400px;
+            height: 250px;
+            margin: 20px 0;
+        }
+        
+        .helicopter-body {
+            width: 220px;
+            height: 90px;
+            background: #2c3e50;
+            border-radius: 10px 10px 5px 5px;
+            position: absolute;
+            top: 80px;
+            left: 90px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        
+        .cockpit {
+            width: 80px;
+            height: 50px;
+            background: rgba(52, 152, 219, 0.3);
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 70px;
+            border: 2px solid #3498db;
+        }
+        
+        .main-rotor {
+            position: absolute;
+            top: 0;
+            left: 110px;
+            width: 180px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .rotor-blade {
+            position: absolute;
+            width: 180px;
+            height: 10px;
+            background: linear-gradient(to right, #7f8c8d, #95a5a6);
+            border-radius: 5px;
+            transform-origin: center;
+        }
+        
+        .rotor-hub {
+            width: 30px;
+            height: 30px;
+            background: #e74c3c;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .tail-boom {
+            width: 180px;
+            height: 12px;
+            background: #2c3e50;
+            position: absolute;
+            top: 105px;
+            left: 220px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .tail-rotor {
+            position: absolute;
+            top: 95px;
+            left: 390px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .tail-blade {
+            position: absolute;
+            width: 50px;
+            height: 6px;
+            background: linear-gradient(to right, #7f8c8d, #95a5a6);
+            border-radius: 3px;
+            transform-origin: center;
+        }
+        
+        .tail-hub {
+            width: 18px;
+            height: 18px;
+            background: #e74c3c;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 8px rgba(0,0,0,0.5);
+        }
+        
+        .tail-led {
+            position: absolute;
+            top: 110px;
+            left: 370px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #2c3e50;
+            border: 2px solid #34495e;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .tail-led.active {
+            background: #2ecc71;
+            box-shadow: 0 0 15px #2ecc71;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .landing-skid {
+            position: absolute;
+            bottom: -20px;
+            width: 200px;
+            height: 6px;
+            background: #34495e;
+            border-radius: 5px;
+            left: 70px;
+        }
+        
+        .landing-skid:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 25px;
+            background: #34495e;
+            left: 25px;
+            bottom: 0;
+        }
+        
+        .landing-skid:after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 25px;
+            background: #34495e;
+            right: 25px;
+            bottom: 0;
+        }
+        
+        /* Panel Baterai dan Kontrol */
+        .battery-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 30px;
+        }
+        
+        .battery {
+            width: 180px;
+            height: 80px;
+            background: #2c3e50;
+            border-radius: 10px;
+            position: relative;
+            border: 5px solid #34495e;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        .battery-level {
+            height: 100%;
+            background: linear-gradient(to right, #2ecc71, #f1c40f);
+            transition: width 0.5s;
+            position: relative;
+        }
+        
+        .battery-terminal {
+            position: absolute;
+            right: -15px;
+            top: 25px;
+            width: 15px;
+            height: 30px;
+            background: #7f8c8d;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .battery-voltage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .control-group {
+            margin: 25px 0;
+        }
+        
+        .control-item {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #d2dae2;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        input[type="range"] {
+            flex: 1;
+            height: 12px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .value-display {
+            min-width: 70px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2ecc71;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .power-btn {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .power-btn.off {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+        }
+        
+        /* Panel Dua Dinamo */
+        .dual-dynamo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .dual-dynamo-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .dynamo-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            height: 500px;
+            position: relative;
+        }
+        
+        .dynamo-visualization {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin: 10px 0;
+        }
+        
+        .dynamo-body {
+            width: 250px;
+            height: 180px;
+            background: #2c3e50;
+            border-radius: 10px;
+            position: absolute;
+            top: 80px;
+            left: 25px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            border: 3px solid #34495e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .dynamo-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.9rem;
+            color: #4bcffa;
+            font-weight: bold;
+        }
+        
+        .soft-iron-core {
+            position: absolute;
+            width: 200px;
+            height: 50px;
+            background: linear-gradient(to bottom, #95a5a6, #7f8c8d);
+            border-radius: 5px;
+            top: 65px;
+            left: 25px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .coil {
+            position: absolute;
+            width: 120px;
+            height: 70px;
+            top: 55px;
+            left: 65px;
+            border-radius: 35px;
+            background: repeating-linear-gradient(
+                90deg,
+                #f1c40f 0px,
+                #f1c40f 5px,
+                transparent 5px,
+                transparent 10px
+            );
+            border: 2px solid #f1c40f;
+            box-shadow: 0 0 10px rgba(241, 196, 15, 0.3);
+        }
+        
+        .magnet {
+            position: absolute;
+            width: 35px;
+            height: 90px;
+            border-radius: 5px;
+            top: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        .magnet-left {
+            left: 20px;
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+        }
+        
+        .magnet-left:after {
+            content: 'N';
+            position: absolute;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .magnet-right {
+            right: 20px;
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+        }
+        
+        .magnet-right:after {
+            content: 'S';
+            position: absolute;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .rotor-shaft {
+            position: absolute;
+            width: 200px;
+            height: 10px;
+            background: #7f8c8d;
+            border-radius: 5px;
+            top: 85px;
+            left: 25px;
+            z-index: 2;
+        }
+        
+        .drive-wheel {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #2c3e50;
+            border-radius: 50%;
+            border: 4px solid #34495e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .drive-wheel-main {
+            left: -30px;
+            top: 75px;
+        }
+        
+        .drive-wheel-tail {
+            right: -30px;
+            top: 75px;
+        }
+        
+        .wheel-spoke {
+            position: absolute;
+            width: 3px;
+            height: 35px;
+            background: #95a5a6;
+            transform-origin: center;
+        }
+        
+        .rotating-part {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            top: 40px;
+            left: 75px;
+            z-index: 1;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+        }
+        
+        .rotor-arm {
+            position: absolute;
+            width: 85px;
+            height: 10px;
+            background: #f1c40f;
+            border-radius: 5px;
+            top: 45px;
+            left: 8px;
+            transform-origin: center;
+            box-shadow: 0 0 5px rgba(241, 196, 15, 0.5);
+        }
+        
+        .led-indicator {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #2c3e50;
+            border: 3px solid #34495e;
+            bottom: 15px;
+            right: 15px;
+            z-index: 4;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .led-indicator.active {
+            background: #2ecc71;
+            box-shadow: 0 0 20px #2ecc71;
+        }
+        
+        .terminal {
+            position: absolute;
+            width: 12px;
+            height: 25px;
+            background: #f1c40f;
+            border-radius: 3px;
+            box-shadow: 0 0 5px rgba(241, 196, 15, 0.5);
+        }
+        
+        .terminal-positive {
+            top: 25px;
+            right: 40px;
+        }
+        
+        .terminal-negative {
+            top: 25px;
+            right: 55px;
+        }
+        
+        .wire {
+            position: absolute;
+            height: 4px;
+            background: #f1c40f;
+            box-shadow: 0 0 5px rgba(241, 196, 15, 0.5);
+            z-index: 1;
+        }
+        
+        /* Resistor untuk LED */
+        .resistor-container {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .resistor {
+            width: 80px;
+            height: 20px;
+            background: linear-gradient(to right, #ff6b6b, #ee5a24);
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .resistor:before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 25px;
+            background: #ff6b6b;
+            left: -5px;
+            border-radius: 3px;
+        }
+        
+        .resistor:after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 25px;
+            background: #ff6b6b;
+            right: -5px;
+            border-radius: 3px;
+        }
+        
+        /* Panel Informasi dan Grafik */
+        .info-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 1200px) {
+            .info-panels {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffdd59;
+        }
+        
+        .info-card h4 {
+            color: #ffdd59;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .info-card p {
+            font-size: 0.95rem;
+            color: #d2dae2;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .status-light {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background-color: #7f8c8d;
+        }
+        
+        .status-light.active {
+            background-color: #2ecc71;
+            box-shadow: 0 0 10px #2ecc71;
+        }
+        
+        .chart-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            height: 250px;
+        }
+        
+        .chart-container-large {
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .component-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 3px solid #4bcffa;
+            transition: transform 0.3s;
+        }
+        
+        .component-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .component-card h5 {
+            color: #4bcffa;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .component-card p {
+            font-size: 0.9rem;
+            color: #d2dae2;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: #d2dae2;
+        }
+        
+        .highlight {
+            color: #ffdd59;
+            font-weight: bold;
+        }
+        
+        .note {
+            background: rgba(255, 221, 89, 0.1);
+            border-left: 4px solid #ffdd59;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+        
+        .formula {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .comparison-table th {
+            background: rgba(52, 152, 219, 0.2);
+            color: #4bcffa;
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .working-principle {
+            margin-top: 30px;
+        }
+        
+        .principle-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .principle-step {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #4bcffa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content h5 {
+            color: #ffdd59;
+            margin-bottom: 5px;
+        }
+        
+        .step-content p {
+            color: #d2dae2;
+            font-size: 0.9rem;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .flow-step {
+            background: rgba(52, 152, 219, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 120px;
+            position: relative;
+        }
+        
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #ffdd59;
+        }
+        
+        .power-flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 25px 0;
+        }
+        
+        .power-flow-line {
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #2ecc71, #f1c40f);
+            margin: 10px 0;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .power-flow-line:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            animation: flow 2s infinite linear;
+        }
+        
+        @keyframes flow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .power-flow-label {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: #d2dae2;
+        }
+        
+        .component-connection {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            z-index: 10;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .helicopter-model {
+                width: 300px;
+                height: 200px;
+            }
+            
+            .dynamo-visualization {
+                width: 250px;
+                height: 300px;
+            }
+            
+            .battery-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        .component-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+        
+        .legend-color.coil {
+            background: #f1c40f;
+        }
+        
+        .legend-color.magnet-n {
+            background: #e74c3c;
+        }
+        
+        .legend-color.magnet-s {
+            background: #3498db;
+        }
+        
+        .legend-color.core {
+            background: #95a5a6;
+        }
+        
+        .legend-color.rotor {
+            background: #f1c40f;
+        }
+        
+        .legend-color.terminal {
+            background: #f1c40f;
+        }
+        
+        .legend-color.wire {
+            background: #f1c40f;
+        }
+        
+        .legend-color.resistor {
+            background: #ff6b6b;
+        }
+        
+        .component-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .diagram-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .diagram-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .icon-battery {
+            background: rgba(46, 204, 113, 0.2);
+            border: 2px solid #2ecc71;
+            color: #2ecc71;
+        }
+        
+        .icon-dynamo {
+            background: rgba(52, 152, 219, 0.2);
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+        
+        .icon-rotor {
+            background: rgba(241, 196, 15, 0.2);
+            border: 2px solid #f1c40f;
+            color: #f1c40f;
+        }
+        
+        .icon-led {
+            background: rgba(46, 204, 113, 0.2);
+            border: 2px solid #2ecc71;
+            color: #2ecc71;
+        }
+        
+        .diagram-arrow {
+            font-size: 1.5rem;
+            color: #ffdd59;
+            margin: 0 10px;
+        }
+        
+        .battery-label {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #d2dae2;
+        }
+        
+        .led-circuit-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .circuit-wire {
+            width: 40px;
+            height: 3px;
+            background: #f1c40f;
+        }
+        
+        .battery-led {
+            width: 120px;
+            height: 60px;
+            background: #2c3e50;
+            border-radius: 8px;
+            position: relative;
+            border: 4px solid #34495e;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        .battery-led-level {
+            height: 100%;
+            background: linear-gradient(to right, #9b59b6, #8e44ad);
+            transition: width 0.5s;
+            position: relative;
+            width: 100%;
+        }
+        
+        .battery-led-terminal {
+            position: absolute;
+            right: -12px;
+            top: 18px;
+            width: 12px;
+            height: 25px;
+            background: #7f8c8d;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .battery-led-voltage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .circuit-label {
+            font-size: 0.9rem;
+            color: #4bcffa;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        .connection-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .connection-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            width: 100%;
+        }
+        
+        .connection-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px;
+        }
+        
+        .connection-wire {
+            height: 3px;
+            background: #f1c40f;
+            flex-grow: 1;
+            margin: 0 10px;
+        }
+        
+        .connection-vertical {
+            width: 3px;
+            height: 30px;
+            background: #f1c40f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simulasi Dua Dinamo Helikopter</h1>
+            <p class="subtitle">Simulasi dua dinamo terpisah untuk rotor utama dan rotor ekor dengan resistor 470Ω untuk LED dan dua baterai 9V terpisah.</p>
+        </header>
+        
+        <div class="simulation-area">
+            <div class="panel">
+                <h2>Model Helikopter &amp; Kontrol</h2>
+                
+                <div class="helicopter-container">
+                    <div class="helicopter-model">
+                        <div class="main-rotor" id="main-rotor" style="transform: rotate(27463.9deg);">
+                            <div class="rotor-blade" id="rotor-blade-1" style="transform: rotate(0deg);"></div>
+                            <div class="rotor-blade" id="rotor-blade-2" style="transform: rotate(90deg);"></div>
+                            <div class="rotor-blade" id="rotor-blade-3" style="transform: rotate(180deg);"></div>
+                            <div class="rotor-blade" id="rotor-blade-4" style="transform: rotate(270deg);"></div>
+                            <div class="rotor-hub"></div>
+                        </div>
+                        
+                        <div class="helicopter-body">
+                            <div class="cockpit"></div>
+                            <div class="landing-skid"></div>
+                        </div>
+                        
+                        <div class="tail-boom"></div>
+                        
+                        <div class="tail-rotor" id="tail-rotor" style="transform: rotate(10988deg);">
+                            <div class="tail-blade" id="tail-blade-1" style="transform: rotate(0deg);"></div>
+                            <div class="tail-blade" id="tail-blade-2" style="transform: rotate(90deg);"></div>
+                            <div class="tail-hub"></div>
+                        </div>
+                        
+                        <div class="tail-led active" id="tail-led"></div>
+                    </div>
+                    
+                    <div class="status-indicator" style="margin-top: 20px;">
+                        <div class="status-light active" id="helicopter-light"></div>
+                        <span id="helicopter-status" style="color: rgb(46, 204, 113);">Helikopter Aktif</span>
+                    </div>
+                    
+                    <!-- Diagram Alur Daya -->
+                    <div class="power-flow-container">
+                        <div class="power-flow-line" id="main-power-flow" style="opacity: 1;"></div>
+                        <div class="power-flow-label">
+                            <span>Baterai 2 (9V) → Dinamo Utama</span>
+                            <span>→ Rotor Utama</span>
+                        </div>
+                        
+                        <div class="power-flow-line" id="tail-power-flow" style="opacity: 1;"></div>
+                        <div class="power-flow-label">
+                            <span>Baterai 2 (9V) → Dinamo Ekor</span>
+                            <span>→ Rotor Ekor</span>
+                        </div>
+                        
+                        <div class="power-flow-line" id="led-power-flow" style="opacity: 1;"></div>
+                        <div class="power-flow-label">
+                            <span>Baterai 1 (9V) → Resistor 470Ω</span>
+                            <span>→ LED Ekor</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="battery-container">
+                    <div class="battery-item">
+                        <div class="battery">
+                            <div class="battery-level" id="battery-dynamo-level" style="width: 95.056%; background: linear-gradient(to right, rgb(46, 204, 113), rgb(241, 196, 15));"></div>
+                            <div class="battery-terminal"></div>
+                            <div class="battery-voltage">9V</div>
+                        </div>
+                        <div class="battery-label">Baterai 2: Dinamo Utama &amp; Ekor</div>
+                    </div>
+                    
+                    <div class="battery-item">
+                        <div class="battery-led">
+                            <div class="battery-led-level" id="battery-led-level" style="width: 99.8159%; background: linear-gradient(to right, rgb(155, 89, 182), rgb(142, 68, 173));"></div>
+                            <div class="battery-led-terminal"></div>
+                            <div class="battery-led-voltage">9V</div>
+                        </div>
+                        <div class="battery-label">Baterai 1: LED + Resistor 470Ω</div>
+                    </div>
+                </div>
+                
+                <div class="led-circuit-container">
+                    <div class="circuit-label">Rangkaian LED:</div>
+                    <div class="battery-led">
+                        <div class="battery-led-level" style="width: 100%"></div>
+                        <div class="battery-led-terminal"></div>
+                        <div class="battery-led-voltage">9V</div>
+                    </div>
+                    <div class="circuit-wire"></div>
+                    <div class="resistor">470Ω</div>
+                    <div class="circuit-wire"></div>
+                    <div class="led-indicator active" id="led-circuit-indicator"></div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>Pengaturan Dua Dinamo</h3>
+                    
+                    <div class="control-item">
+                        <label for="main-rotor-speed">Tegangan Dinamo Utama (V)</label>
+                        <div class="slider-container">
+                            <input type="range" id="main-rotor-speed" min="0" max="9" step="0.1" value="0">
+                            <span class="value-display" id="main-rotor-value">6.0V</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="tail-rotor-speed">Tegangan Dinamo Ekor (V)</label>
+                        <div class="slider-container">
+                            <input type="range" id="tail-rotor-speed" min="0" max="9" step="0.1" value="0">
+                            <span class="value-display" id="tail-rotor-value">3.0V</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="resistance-control">Resistansi Kumparan Dinamo (Ω)</label>
+                        <div class="slider-container">
+                            <input type="range" id="resistance-control" min="0.5" max="5" step="0.1" value="2">
+                            <span class="value-display" id="resistance-value">2.0Ω</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="power-btn" class="power-btn off">MATIKAN SISTEM</button>
+                    <button id="reset-btn" class="reset-btn">RESET</button>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2>Simulasi Dua Dinamo</h2>
+                
+                <div class="component-legend">
+                    <div class="legend-item">
+                        <div class="legend-color coil"></div>
+                        <span>Koil (Kumparan)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color magnet-n"></div>
+                        <span>Magnet Utara (N)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color magnet-s"></div>
+                        <span>Magnet Selatan (S)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color core"></div>
+                        <span>Inti Besi Lunak</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color resistor"></div>
+                        <span>Resistor 470Ω</span>
+                    </div>
+                </div>
+                
+                <div class="dual-dynamo-container">
+                    <!-- Dinamo Rotor Utama -->
+                    <div class="dynamo-panel">
+                        <h4>Dinamo Rotor Utama</h4>
+                        <div class="dynamo-visualization" id="main-dynamo">
+                            <div class="dynamo-body">
+                                <div class="dynamo-label">DINAMO UTAMA</div>
+                                <div class="soft-iron-core"></div>
+                                <div class="coil"></div>
+                                <div class="magnet magnet-left"></div>
+                                <div class="magnet magnet-right"></div>
+                                <div class="rotor-shaft"></div>
+                                
+                                <div class="drive-wheel drive-wheel-main" id="main-drive-wheel" style="transform: rotate(18309.3deg);"><div class="wheel-spoke" style="transform: rotate(0deg);"></div><div class="wheel-spoke" style="transform: rotate(45deg);"></div><div class="wheel-spoke" style="transform: rotate(90deg);"></div><div class="wheel-spoke" style="transform: rotate(135deg);"></div><div class="wheel-spoke" style="transform: rotate(180deg);"></div><div class="wheel-spoke" style="transform: rotate(225deg);"></div><div class="wheel-spoke" style="transform: rotate(270deg);"></div><div class="wheel-spoke" style="transform: rotate(315deg);"></div></div>
+                                
+                                <div class="rotating-part" id="main-rotating-part" style="transform: rotate(18309.3deg);">
+                                    <div class="rotor-arm" id="main-rotor-arm-1" style="transform: rotate(0deg);"></div>
+                                    <div class="rotor-arm" id="main-rotor-arm-2" style="transform: rotate(90deg);"></div>
+                                    <div class="rotor-arm" id="main-rotor-arm-3" style="transform: rotate(180deg);"></div>
+                                    <div class="rotor-arm" id="main-rotor-arm-4" style="transform: rotate(270deg);"></div>
+                                </div>
+                                
+                                <div class="terminal terminal-positive"></div>
+                                <div class="terminal terminal-negative"></div>
+                                
+                                <!-- Kabel dari terminal ke koil -->
+                                <div class="wire" id="main-wire-1" style="width: 30px; top: 25px; right: 55px; transform: rotate(45deg);"></div>
+                                <div class="wire" id="main-wire-2" style="width: 30px; top: 25px; right: 40px; transform: rotate(-45deg);"></div>
+                            </div>
+                            
+                            <!-- Koneksi Baterai -->
+                            <div class="connection-diagram">
+                                <div class="connection-row">
+                                    <div class="connection-item">
+                                        <div class="battery-led">
+                                            <div class="battery-led-level" style="width: 100%"></div>
+                                            <div class="battery-led-terminal"></div>
+                                            <div class="battery-led-voltage">9V</div>
+                                        </div>
+                                        <div class="circuit-label">Baterai 2</div>
+                                    </div>
+                                    <div class="connection-wire"></div>
+                                    <div class="connection-item">
+                                        <div class="terminal terminal-positive" style="position: relative; top: 0; right: 0;"></div>
+                                        <div class="circuit-label">Dinamo Utama</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="status-indicator" style="margin-top: 10px;">
+                            <div class="status-light active" id="main-dynamo-light"></div>
+                            <span id="main-dynamo-status" style="color: rgb(46, 204, 113);">Dinamo Utama: 2222 RPM</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dinamo Rotor Ekor -->
+                    <div class="dynamo-panel">
+                        <h4>Dinamo Rotor Ekor</h4>
+                        <div class="dynamo-visualization" id="tail-dynamo">
+                            <div class="dynamo-body">
+                                <div class="dynamo-label">DINAMO EKOR</div>
+                                <div class="soft-iron-core"></div>
+                                <div class="coil"></div>
+                                <div class="magnet magnet-left"></div>
+                                <div class="magnet magnet-right"></div>
+                                <div class="rotor-shaft"></div>
+                                
+                                <div class="drive-wheel drive-wheel-tail" id="tail-drive-wheel" style="transform: rotate(7325.36deg);"><div class="wheel-spoke" style="transform: rotate(0deg);"></div><div class="wheel-spoke" style="transform: rotate(60deg);"></div><div class="wheel-spoke" style="transform: rotate(120deg);"></div><div class="wheel-spoke" style="transform: rotate(180deg);"></div><div class="wheel-spoke" style="transform: rotate(240deg);"></div><div class="wheel-spoke" style="transform: rotate(300deg);"></div></div>
+                                
+                                <div class="rotating-part" id="tail-rotating-part" style="transform: rotate(7325.36deg);">
+                                    <div class="rotor-arm" id="tail-rotor-arm-1" style="transform: rotate(0deg);"></div>
+                                    <div class="rotor-arm" id="tail-rotor-arm-2" style="transform: rotate(90deg);"></div>
+                                    <div class="rotor-arm" id="tail-rotor-arm-3" style="transform: rotate(180deg);"></div>
+                                    <div class="rotor-arm" id="tail-rotor-arm-4" style="transform: rotate(270deg);"></div>
+                                </div>
+                                
+                                <div class="terminal terminal-positive"></div>
+                                <div class="terminal terminal-negative"></div>
+                                
+                                <!-- Kabel dari terminal ke koil -->
+                                <div class="wire" id="tail-wire-1" style="width: 30px; top: 25px; right: 55px; transform: rotate(45deg);"></div>
+                                <div class="wire" id="tail-wire-2" style="width: 30px; top: 25px; right: 40px; transform: rotate(-45deg);"></div>
+                            </div>
+                            
+                            <!-- Resistor dan LED -->
+                            <div class="resistor-container">
+                                <div class="resistor">470Ω</div>
+                                <div class="wire" style="width: 50px; top: 10px; left: 90px;"></div>
+                                <div class="led-indicator active" id="tail-led-indicator"></div>
+                            </div>
+                            
+                            <!-- Koneksi Baterai -->
+                            <div class="connection-diagram">
+                                <div class="connection-row">
+                                    <div class="connection-item">
+                                        <div class="battery-led">
+                                            <div class="battery-led-level" style="width: 100%"></div>
+                                            <div class="battery-led-terminal"></div>
+                                            <div class="battery-led-voltage">9V</div>
+                                        </div>
+                                        <div class="circuit-label">Baterai 2</div>
+                                    </div>
+                                    <div class="connection-wire"></div>
+                                    <div class="connection-item">
+                                        <div class="terminal terminal-positive" style="position: relative; top: 0; right: 0;"></div>
+                                        <div class="circuit-label">Dinamo Ekor</div>
+                                    </div>
+                                </div>
+                                <div class="connection-vertical"></div>
+                                <div class="connection-row">
+                                    <div class="connection-item">
+                                        <div class="battery-led">
+                                            <div class="battery-led-level" style="width: 100%"></div>
+                                            <div class="battery-led-terminal"></div>
+                                            <div class="battery-led-voltage">9V</div>
+                                        </div>
+                                        <div class="circuit-label">Baterai 1</div>
+                                    </div>
+                                    <div class="connection-wire"></div>
+                                    <div class="connection-item">
+                                        <div class="resistor">470Ω</div>
+                                        <div class="circuit-label">+ LED</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="status-indicator" style="margin-top: 10px;">
+                            <div class="status-light active" id="tail-dynamo-light"></div>
+                            <span id="tail-dynamo-status" style="color: rgb(46, 204, 113);">Dinamo Ekor: 889 RPM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note" style="margin-top: 20px;">
+                    <p><span class="highlight">Konfigurasi Daya:</span> Baterai 1 (9V) → Resistor 470Ω → LED. Baterai 2 (9V) → Dua Dinamo (Utama &amp; Ekor) secara terpisah dengan kontrol tegangan individual.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <h2>Diagram Hubungan Antar Komponen</h2>
+            
+            <div class="connection-diagram">
+                <div class="connection-row">
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-battery">🔋</div>
+                        <span>Baterai 1 (9V)</span>
+                        <div class="circuit-label">LED + Resistor</div>
+                    </div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="connection-item">
+                        <div class="resistor" style="width: 60px; height: 15px; font-size: 0.7rem;">470Ω</div>
+                        <span>Resistor</span>
+                    </div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-led">💡</div>
+                        <span>LED Ekor</span>
+                    </div>
+                </div>
+                
+                <div class="connection-vertical"></div>
+                
+                <div class="connection-row">
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-battery">🔋</div>
+                        <span>Baterai 2 (9V)</span>
+                        <div class="circuit-label">Dua Dinamo</div>
+                    </div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-dynamo">⚙️</div>
+                        <span>Dinamo Utama</span>
+                    </div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-rotor">✈️</div>
+                        <span>Rotor Utama</span>
+                    </div>
+                </div>
+                
+                <div class="connection-row" style="justify-content: center;">
+                    <div class="diagram-arrow">↓</div>
+                </div>
+                
+                <div class="connection-row">
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-battery">🔋</div>
+                        <span>Baterai 2 (9V)</span>
+                    </div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-dynamo">⚙️</div>
+                        <span>Dinamo Ekor</span>
+                    </div>
+                    <div class="diagram-arrow">→</div>
+                    <div class="connection-item">
+                        <div class="diagram-icon icon-rotor">✈️</div>
+                        <span>Rotor Ekor</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="components-grid">
+                <div class="component-card">
+                    <h5>1. Baterai 1 (9V)</h5>
+                    <p>Menyediakan daya untuk LED ekor melalui resistor 470Ω. Tegangan tetap 9V untuk seluruh rangkaian LED.</p>
+                </div>
+                
+                <div class="component-card">
+                    <h5>2. Resistor 470Ω</h5>
+                    <p>Membatasi arus yang mengalir ke LED untuk mencegah kerusakan. Menurunkan tegangan dari 9V ke ~2V yang sesuai untuk LED.</p>
+                </div>
+                
+                <div class="component-card">
+                    <h5>3. LED Ekor</h5>
+                    <p>Indikator visual yang menyala ketika sistem aktif. Ditenagai oleh baterai 1 melalui resistor 470Ω.</p>
+                </div>
+                
+                <div class="component-card">
+                    <h5>4. Baterai 2 (9V)</h5>
+                    <p>Menyediakan daya untuk kedua dinamo. Tegangan dapat diatur secara individual untuk setiap dinamo menggunakan slider.</p>
+                </div>
+                
+                <div class="component-card">
+                    <h5>5. Dinamo Utama</h5>
+                    <p>Mengubah energi listrik menjadi gerak untuk menggerakkan rotor utama. Menggunakan prinsip elektromagnetisme.</p>
+                </div>
+                
+                <div class="component-card">
+                    <h5>6. Dinamo Ekor</h5>
+                    <p>Menggerakkan rotor ekor untuk menstabilkan helikopter. Bekerja secara independen dari dinamo utama.</p>
+                </div>
+            </div>
+            
+            <div class="working-principle">
+                <h3 style="margin-top: 30px;">Prinsip Kerja Sistem Daya Terpisah</h3>
+                
+                <div class="principle-steps">
+                    <div class="principle-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h5>Dua Sumber Daya Terpisah</h5>
+                            <p>Baterai 1 (9V) khusus untuk LED dengan resistor 470Ω. Baterai 2 (9V) untuk dua dinamo dengan kontrol tegangan individual.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="principle-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h5>Rangkaian LED dengan Resistor</h5>
+                            <p>Resistor 470Ω membatasi arus ke LED: I = (9V - 2V) / 470Ω ≈ 15mA, aman untuk LED standar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="principle-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h5>Kontrol Dinamo Independen</h5>
+                            <p>Setiap dinamo dapat diatur tegangannya secara terpisah (0-9V) untuk mengontrol kecepatan rotor masing-masing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="principle-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h5>Isolasi Sistem</h5>
+                            <p>Pemisahan daya mencegah interferensi antara sistem pencahayaan (LED) dan sistem penggerak (dinamo).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="principle-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h5>Efisiensi Energi</h5>
+                            <p>Sistem terpisah memungkinkan penghematan energi dengan mematikan LED tanpa mempengaruhi dinamo, atau sebaliknya.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="formula" style="margin-top: 20px;">
+                    <p><span class="highlight">Perhitungan Rangkaian LED:</span></p>
+                    <p>1. Tegangan LED (V<sub>LED</sub>): ~2V (hijau)</p>
+                    <p>2. Tegangan resistor: V<sub>R</sub> = 9V - 2V = 7V</p>
+                    <p>3. Arus LED: I = V<sub>R</sub> / R = 7V / 470Ω ≈ 0.015A = 15mA</p>
+                    <p>4. Daya resistor: P = V<sub>R</sub> × I = 7V × 0.015A ≈ 0.1W</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-panels">
+            <div class="panel">
+                <h2>Grafik Hubungan Antar Parameter</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>Dinamo Utama</h4>
+                        <p>Tegangan: <span id="input-main-voltage">6.0V</span></p>
+                        <p>Arus: <span id="current-main-value">3.00A</span></p>
+                        <p>Daya: <span id="power-main-value">18.00W</span></p>
+                        <p>RPM: <span id="rpm-main-value">2222</span></p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>Dinamo Ekor</h4>
+                        <p>Tegangan: <span id="input-tail-voltage">3.0V</span></p>
+                        <p>Arus: <span id="current-tail-value">1.00A</span></p>
+                        <p>Daya: <span id="power-tail-value">3.00W</span></p>
+                        <p>RPM: <span id="rpm-tail-value">889</span></p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>Rangkaian LED</h4>
+                        <div class="status-indicator">
+                            <div class="status-light active" id="led-status-light"></div>
+                            <span id="led-status" style="color: rgb(46, 204, 113);">LED Menyala (9V, 470Ω)</span>
+                        </div>
+                        <p>Tegangan: 9V (Baterai 1)</p>
+                        <p>Resistor: 470Ω</p>
+                        <p>Arus: <span id="led-current-value">0.015A</span></p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>Total Daya Sistem</h4>
+                        <p>Daya Dinamo: <span id="total-dynamo-power">21.00W</span></p>
+                        <p>Daya LED: <span id="total-led-power">0.03W</span></p>
+                        <p>Total Daya: <span id="total-power">21.03W</span></p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 25px;">Grafik Perbandingan Dua Dinamo</h3>
+                <div class="chart-container">
+                    <canvas id="dualDynamoChart" width="774" height="330" style="display: block; box-sizing: border-box; height: 220px; width: 516px;"></canvas>
+                </div>
+                
+                <h3 style="margin-top: 25px;">Grafik Hubungan Tegangan vs RPM</h3>
+                <div class="chart-container">
+                    <canvas id="voltageRpmChart" width="774" height="330" style="display: block; box-sizing: border-box; height: 220px; width: 516px;"></canvas>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2>Spesifikasi Teknis dan Perhitungan</h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Rangkaian LED</th>
+                            <th>Rangkaian Dinamo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="highlight">Sumber Daya</span></td>
+                            <td>Baterai 1 (9V)</td>
+                            <td>Baterai 2 (9V)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Komponen Utama</span></td>
+                            <td>LED + Resistor 470Ω</td>
+                            <td>2 Dinamo DC terpisah</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Tegangan Kerja</span></td>
+                            <td>9V (tetap)</td>
+                            <td>0-9V (dapat diatur)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Arus Maks</span></td>
+                            <td>~15mA</td>
+                            <td>2.0A (utama), 0.8A (ekor)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Fungsi Resistor</span></td>
+                            <td>Membatasi arus LED</td>
+                            <td>Tidak ada</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Kontrol</span></td>
+                            <td>On/Off dengan sistem</td>
+                            <td>Slider tegangan individual</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Daya Maks</span></td>
+                            <td>~0.14W</td>
+                            <td>18W (utama), 7.2W (ekor)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="margin-top: 25px;">Grafik Daya vs Tegangan Dinamo</h3>
+                <div class="chart-container chart-container-large">
+                    <canvas id="powerVoltageChart" width="774" height="405" style="display: block; box-sizing: border-box; height: 270px; width: 516px;"></canvas>
+                </div>
+                
+                <div class="formula" style="margin-top: 20px;">
+                    <p><span class="highlight">Perhitungan Rangkaian Lengkap:</span></p>
+                    <p>1. Rangkaian LED: I<sub>LED</sub> = (V<sub>batt</sub> - V<sub>LED</sub>) / R = (9V - 2V) / 470Ω ≈ 15mA</p>
+                    <p>2. Dinamo Utama: P<sub>main</sub> = V<sub>main</sub> × I<sub>main</sub> = V<sub>main</sub> × (V<sub>main</sub> / R<sub>coil</sub>)</p>
+                    <p>3. Dinamo Ekor: P<sub>tail</sub> = V<sub>tail</sub> × I<sub>tail</sub> = V<sub>tail</sub> × (V<sub>tail</sub> / R<sub>coil</sub>)</p>
+                    <p>4. Total Daya: P<sub>total</sub> = P<sub>LED</sub> + P<sub>main</sub> + P<sub>tail</sub></p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Simulasi Dua Dinamo Helikopter dengan Resistor 470Ω untuk LED | Dua Baterai 9V Terpisah</p>
+            <p>© 2023 - Dibuat untuk tujuan edukasi fisika dan teknik elektro</p>
+        </footer>
+    </div>
+
+    <script>
+        // =========== KONFIGURASI AWAL ===========
+        // Elemen DOM
+        const powerBtn = document.getElementById('power-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const mainRotorSlider = document.getElementById('main-rotor-speed');
+        const tailRotorSlider = document.getElementById('tail-rotor-speed');
+        const resistanceSlider = document.getElementById('resistance-control');
+        const mainRotorValue = document.getElementById('main-rotor-value');
+        const tailRotorValue = document.getElementById('tail-rotor-value');
+        const resistanceValue = document.getElementById('resistance-value');
+        const batteryDynamoLevel = document.getElementById('battery-dynamo-level');
+        const batteryLedLevel = document.getElementById('battery-led-level');
+        const helicopterLight = document.getElementById('helicopter-light');
+        const helicopterStatus = document.getElementById('helicopter-status');
+        const tailLed = document.getElementById('tail-led');
+        const tailLedIndicator = document.getElementById('tail-led-indicator');
+        const ledCircuitIndicator = document.getElementById('led-circuit-indicator');
+        const ledStatusLight = document.getElementById('led-status-light');
+        const ledStatus = document.getElementById('led-status');
+        
+        // Status dinamo
+        const mainDynamoLight = document.getElementById('main-dynamo-light');
+        const mainDynamoStatus = document.getElementById('main-dynamo-status');
+        const tailDynamoLight = document.getElementById('tail-dynamo-light');
+        const tailDynamoStatus = document.getElementById('tail-dynamo-status');
+        
+        // Parameter sistem
+        const inputMainVoltage = document.getElementById('input-main-voltage');
+        const inputTailVoltage = document.getElementById('input-tail-voltage');
+        const currentMainValue = document.getElementById('current-main-value');
+        const currentTailValue = document.getElementById('current-tail-value');
+        const powerMainValue = document.getElementById('power-main-value');
+        const powerTailValue = document.getElementById('power-tail-value');
+        const rpmMainValue = document.getElementById('rpm-main-value');
+        const rpmTailValue = document.getElementById('rpm-tail-value');
+        const totalDynamoPower = document.getElementById('total-dynamo-power');
+        const totalLedPower = document.getElementById('total-led-power');
+        const totalPower = document.getElementById('total-power');
+        const ledCurrentValue = document.getElementById('led-current-value');
+        
+        // Alur daya
+        const mainPowerFlow = document.getElementById('main-power-flow');
+        const tailPowerFlow = document.getElementById('tail-power-flow');
+        const ledPowerFlow = document.getElementById('led-power-flow');
+        
+        // Variabel sistem
+        let isPowerOn = false;
+        let mainVoltage = 0; // dalam volt
+        let tailVoltage = 0; // dalam volt
+        let resistance = 2.0; // dalam ohm
+        let batteryDynamoCapacity = 100; // persen
+        let batteryLedCapacity = 100; // persen
+        let mainRotorAngle = 0; // untuk animasi rotor utama helikopter
+        let tailRotorAngle = 0; // untuk animasi rotor ekor helikopter
+        let mainDynamoAngle = 0; // untuk animasi dinamo utama
+        let tailDynamoAngle = 0; // untuk animasi dinamo ekor
+        
+        // Data untuk grafik
+        let voltageData = [];
+        let rpmMainData = [];
+        let rpmTailData = [];
+        let powerMainData = [];
+        let powerTailData = [];
+        
+        // Grafik Chart.js
+        let dualDynamoChart;
+        let voltageRpmChart;
+        let powerVoltageChart;
+        
+        // =========== FUNGSI UTILITAS ===========
+        // Buat jari-jari roda
+        function createWheelSpokes(wheelId, numSpokes) {
+            const wheel = document.getElementById(wheelId);
+            wheel.innerHTML = '';
+            
+            for (let i = 0; i < numSpokes; i++) {
+                const spoke = document.createElement('div');
+                spoke.className = 'wheel-spoke';
+                spoke.style.transform = `rotate(${i * (360 / numSpokes)}deg)`;
+                wheel.appendChild(spoke);
+            }
+        }
+        
+        // =========== INISIALISASI GRAFIK ===========
+        function initializeChart() {
+            const ctx = document.getElementById('dualDynamoChart').getContext('2d');
+            dualDynamoChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tegangan (V)', 'Arus (A)', 'Daya (W)', 'RPM'],
+                    datasets: [
+                        {
+                            label: 'Dinamo Utama',
+                            data: [0, 0, 0, 0],
+                            backgroundColor: 'rgba(75, 207, 250, 0.7)',
+                            borderColor: '#4bcffa',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Dinamo Ekor',
+                            data: [0, 0, 0, 0],
+                            backgroundColor: 'rgba(255, 221, 89, 0.7)',
+                            borderColor: '#ffdd59',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#d2dae2'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Perbandingan Dua Dinamo',
+                            color: '#ffdd59'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#d2dae2'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#d2dae2'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Grafik Tegangan vs RPM
+            const ctx2 = document.getElementById('voltageRpmChart').getContext('2d');
+            voltageRpmChart = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'RPM Dinamo Utama',
+                            data: [],
+                            backgroundColor: 'rgba(75, 207, 250, 0.1)',
+                            borderColor: '#4bcffa',
+                            borderWidth: 2,
+                            fill: true
+                        },
+                        {
+                            label: 'RPM Dinamo Ekor',
+                            data: [],
+                            backgroundColor: 'rgba(255, 221, 89, 0.1)',
+                            borderColor: '#ffdd59',
+                            borderWidth: 2,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#d2dae2'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Hubungan Tegangan vs RPM',
+                            color: '#ffdd59'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Tegangan (V)',
+                                color: '#d2dae2'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#d2dae2'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'RPM',
+                                color: '#d2dae2'
+                            },
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#d2dae2'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Grafik Daya vs Tegangan
+            const ctx3 = document.getElementById('powerVoltageChart').getContext('2d');
+            powerVoltageChart = new Chart(ctx3, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Dinamo Utama',
+                            data: [],
+                            backgroundColor: 'rgba(75, 207, 250, 0.7)',
+                            borderColor: '#4bcffa',
+                            borderWidth: 1,
+                            pointRadius: 6
+                        },
+                        {
+                            label: 'Dinamo Ekor',
+                            data: [],
+                            backgroundColor: 'rgba(255, 221, 89, 0.7)',
+                            borderColor: '#ffdd59',
+                            borderWidth: 1,
+                            pointRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#d2dae2'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Hubungan Daya vs Tegangan',
+                            color: '#ffdd59'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Tegangan (V)',
+                                color: '#d2dae2'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#d2dae2'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Daya (W)',
+                                color: '#d2dae2'
+                            },
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#d2dae2'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // =========== FUNGSI PERHITUNGAN ===========
+        // Hitung arus berdasarkan Hukum Ohm: I = V / R
+        function calculateCurrent(voltage, isMain = true) {
+            if (resistance === 0) return 0;
+            // Dinamo utama dan ekor memiliki resistansi berbeda
+            const dynamoResistance = isMain ? resistance : resistance * 1.5;
+            return voltage / dynamoResistance;
+        }
+        
+        // Hitung daya: P = V * I
+        function calculatePower(voltage, current) {
+            return voltage * current;
+        }
+        
+        // Hitung RPM berdasarkan tegangan (proporsional)
+        function calculateRpm(voltage, isMain = true) {
+            // RPM maksimum berbeda untuk dinamo utama dan ekor
+            const maxRpm = isMain ? 5000 : 8000;
+            // RPM sebanding dengan kuadrat tegangan untuk motor DC
+            return Math.round((voltage / 9) * (voltage / 9) * maxRpm);
+        }
+        
+        // Hitung arus LED dengan resistor 470Ω
+        function calculateLedCurrent() {
+            // Tegangan LED hijau sekitar 2V, baterai 9V
+            const ledVoltageDrop = 2.0; // V
+            const resistorValue = 470; // Ω
+            const batteryVoltage = 9; // V
+            
+            // Arus = (V_battery - V_LED) / R
+            return (batteryVoltage - ledVoltageDrop) / resistorValue;
+        }
+        
+        // Hitung daya LED
+        function calculateLedPower() {
+            const ledCurrent = calculateLedCurrent();
+            const ledVoltageDrop = 2.0; // V
+            return ledCurrent * ledVoltageDrop;
+        }
+        
+        // Update grafik perbandingan
+        function updateComparisonChart() {
+            if (!isPowerOn) return;
+            
+            const mainCurrent = calculateCurrent(mainVoltage, true);
+            const tailCurrent = calculateCurrent(tailVoltage, false);
+            const mainPower = calculatePower(mainVoltage, mainCurrent);
+            const tailPower = calculatePower(tailVoltage, tailCurrent);
+            const mainRpm = calculateRpm(mainVoltage, true);
+            const tailRpm = calculateRpm(tailVoltage, false);
+            
+            // Update data grafik perbandingan
+            if (dualDynamoChart) {
+                dualDynamoChart.data.datasets[0].data = [
+                    mainVoltage,
+                    mainCurrent,
+                    mainPower,
+                    mainRpm / 1000 // Skala untuk tampilan
+                ];
+                
+                dualDynamoChart.data.datasets[1].data = [
+                    tailVoltage,
+                    tailCurrent,
+                    tailPower,
+                    tailRpm / 1000 // Skala untuk tampilan
+                ];
+                
+                dualDynamoChart.update();
+            }
+            
+            // Update data untuk grafik hubungan
+            if (mainVoltage > 0 || tailVoltage > 0) {
+                // Tambahkan data untuk grafik tegangan vs RPM
+                if (voltageData.length < 10) {
+                    const avgVoltage = (mainVoltage + tailVoltage) / 2;
+                    voltageData.push(avgVoltage);
+                    rpmMainData.push(mainRpm);
+                    rpmTailData.push(tailRpm);
+                    
+                    // Update grafik
+                    voltageRpmChart.data.labels = voltageData.map(v => v.toFixed(1) + 'V');
+                    voltageRpmChart.data.datasets[0].data = rpmMainData;
+                    voltageRpmChart.data.datasets[1].data = rpmTailData;
+                    voltageRpmChart.update();
+                    
+                    // Update grafik daya vs tegangan
+                    powerMainData.push({x: mainVoltage, y: mainPower});
+                    powerTailData.push({x: tailVoltage, y: tailPower});
+                    
+                    powerVoltageChart.data.datasets[0].data = powerMainData;
+                    powerVoltageChart.data.datasets[1].data = powerTailData;
+                    powerVoltageChart.update();
+                }
+            }
+        }
+        
+        // =========== FUNGSI VISUALISASI ===========
+        function updateHelicopterAnimation() {
+            const mainRotor = document.getElementById('main-rotor');
+            const tailRotor = document.getElementById('tail-rotor');
+            
+            if (!isPowerOn || (mainVoltage === 0 && tailVoltage === 0)) {
+                // Matikan visualisasi
+                mainRotor.style.transform = `rotate(0deg)`;
+                tailRotor.style.transform = `rotate(0deg)`;
+                tailLed.classList.remove('active');
+                ledCircuitIndicator.classList.remove('active');
+                
+                helicopterLight.classList.remove('active');
+                helicopterStatus.textContent = 'Helikopter Mati';
+                helicopterStatus.style.color = '#e74c3c';
+                
+                ledStatusLight.classList.remove('active');
+                ledStatus.textContent = 'LED Mati';
+                ledStatus.style.color = '#e74c3c';
+                
+                // Matikan alur daya
+                mainPowerFlow.style.opacity = '0.3';
+                tailPowerFlow.style.opacity = '0.3';
+                ledPowerFlow.style.opacity = '0.3';
+                
+                return;
+            }
+            
+            // Update alur daya
+            mainPowerFlow.style.opacity = mainVoltage > 0 ? '1' : '0.3';
+            tailPowerFlow.style.opacity = tailVoltage > 0 ? '1' : '0.3';
+            ledPowerFlow.style.opacity = isPowerOn ? '1' : '0.3';
+            
+            // Update rotor utama
+            if (mainVoltage > 0) {
+                const mainRpm = calculateRpm(mainVoltage, true);
+                mainRotorAngle += mainRpm / 100; // Faktor untuk animasi
+                mainRotor.style.transform = `rotate(${mainRotorAngle}deg)`;
+            }
+            
+            // Update rotor ekor
+            if (tailVoltage > 0) {
+                const tailRpm = calculateRpm(tailVoltage, false);
+                tailRotorAngle += tailRpm / 100; // Faktor untuk animasi
+                tailRotor.style.transform = `rotate(${tailRotorAngle}deg)`;
+            }
+            
+            // Nyalakan LED jika sistem aktif
+            if (isPowerOn) {
+                tailLed.classList.add('active');
+                tailLedIndicator.classList.add('active');
+                ledCircuitIndicator.classList.add('active');
+                ledStatusLight.classList.add('active');
+                ledStatus.textContent = 'LED Menyala (9V, 470Ω)';
+                ledStatus.style.color = '#2ecc71';
+            } else {
+                tailLed.classList.remove('active');
+                tailLedIndicator.classList.remove('active');
+                ledCircuitIndicator.classList.remove('active');
+                ledStatusLight.classList.remove('active');
+                ledStatus.textContent = 'LED Mati';
+                ledStatus.style.color = '#e74c3c';
+            }
+            
+            // Update status helikopter
+            helicopterLight.classList.add('active');
+            if (mainVoltage > 0 || tailVoltage > 0) {
+                helicopterStatus.textContent = 'Helikopter Aktif';
+                helicopterStatus.style.color = '#2ecc71';
+            }
+        }
+        
+        function updateDynamoAnimation() {
+            const mainRotatingPart = document.getElementById('main-rotating-part');
+            const tailRotatingPart = document.getElementById('tail-rotating-part');
+            const mainDriveWheel = document.getElementById('main-drive-wheel');
+            const tailDriveWheel = document.getElementById('tail-drive-wheel');
+            
+            if (!isPowerOn || (mainVoltage === 0 && tailVoltage === 0)) {
+                // Matikan visualisasi dinamo
+                mainRotatingPart.style.transform = `rotate(0deg)`;
+                tailRotatingPart.style.transform = `rotate(0deg)`;
+                mainDriveWheel.style.transform = `rotate(0deg)`;
+                tailDriveWheel.style.transform = `rotate(0deg)`;
+                
+                mainDynamoLight.classList.remove('active');
+                mainDynamoStatus.textContent = 'Dinamo Utama Mati';
+                mainDynamoStatus.style.color = '#e74c3c';
+                
+                tailDynamoLight.classList.remove('active');
+                tailDynamoStatus.textContent = 'Dinamo Ekor Mati';
+                tailDynamoStatus.style.color = '#e74c3c';
+                
+                return;
+            }
+            
+            // Update dinamo utama
+            if (mainVoltage > 0) {
+                const mainRpm = calculateRpm(mainVoltage, true);
+                mainDynamoAngle += mainRpm / 150; // Faktor untuk animasi
+                mainRotatingPart.style.transform = `rotate(${mainDynamoAngle}deg)`;
+                mainDriveWheel.style.transform = `rotate(${mainDynamoAngle}deg)`;
+                
+                mainDynamoLight.classList.add('active');
+                mainDynamoStatus.textContent = `Dinamo Utama: ${mainRpm} RPM`;
+                mainDynamoStatus.style.color = '#2ecc71';
+            } else {
+                mainDynamoLight.classList.remove('active');
+                mainDynamoStatus.textContent = 'Dinamo Utama Mati';
+                mainDynamoStatus.style.color = '#e74c3c';
+            }
+            
+            // Update dinamo ekor
+            if (tailVoltage > 0) {
+                const tailRpm = calculateRpm(tailVoltage, false);
+                tailDynamoAngle += tailRpm / 150; // Faktor untuk animasi
+                tailRotatingPart.style.transform = `rotate(${tailDynamoAngle}deg)`;
+                tailDriveWheel.style.transform = `rotate(${tailDynamoAngle}deg)`;
+                
+                tailDynamoLight.classList.add('active');
+                tailDynamoStatus.textContent = `Dinamo Ekor: ${tailRpm} RPM`;
+                tailDynamoStatus.style.color = '#2ecc71';
+            } else {
+                tailDynamoLight.classList.remove('active');
+                tailDynamoStatus.textContent = 'Dinamo Ekor Mati';
+                tailDynamoStatus.style.color = '#e74c3c';
+            }
+        }
+        
+        // =========== FUNGSI UPDATE SISTEM ===========
+        function updateSystem() {
+            // Update nilai dari slider
+            mainVoltage = parseFloat(mainRotorSlider.value);
+            tailVoltage = parseFloat(tailRotorSlider.value);
+            resistance = parseFloat(resistanceSlider.value);
+            
+            // Update tampilan nilai
+            mainRotorValue.textContent = `${mainVoltage.toFixed(1)}V`;
+            tailRotorValue.textContent = `${tailVoltage.toFixed(1)}V`;
+            resistanceValue.textContent = `${resistance.toFixed(1)}Ω`;
+            
+            // Update kapasitas baterai (berkurang jika sistem hidup)
+            if (isPowerOn) {
+                const mainCurrent = calculateCurrent(mainVoltage, true);
+                const tailCurrent = calculateCurrent(tailVoltage, false);
+                const totalDynamoCurrent = mainCurrent + tailCurrent;
+                const ledCurrent = calculateLedCurrent();
+                
+                // Pengurangan kapasitas berdasarkan arus total
+                batteryDynamoCapacity = Math.max(0, batteryDynamoCapacity - (totalDynamoCurrent * 0.001));
+                batteryLedCapacity = Math.max(0, batteryLedCapacity - (ledCurrent * 0.01));
+                
+                batteryDynamoLevel.style.width = `${batteryDynamoCapacity}%`;
+                batteryLedLevel.style.width = `${batteryLedCapacity}%`;
+                
+                // Jika baterai hampir habis, ubah warna
+                if (batteryDynamoCapacity < 20) {
+                    batteryDynamoLevel.style.background = 'linear-gradient(to right, #ff3838, #ff9f1a)';
+                } else if (batteryDynamoCapacity < 50) {
+                    batteryDynamoLevel.style.background = 'linear-gradient(to right, #f1c40f, #ff9f1a)';
+                } else {
+                    batteryDynamoLevel.style.background = 'linear-gradient(to right, #2ecc71, #f1c40f)';
+                }
+                
+                if (batteryLedCapacity < 20) {
+                    batteryLedLevel.style.background = 'linear-gradient(to right, #ff3838, #ff9f1a)';
+                } else if (batteryLedCapacity < 50) {
+                    batteryLedLevel.style.background = 'linear-gradient(to right, #f1c40f, #ff9f1a)';
+                } else {
+                    batteryLedLevel.style.background = 'linear-gradient(to right, #9b59b6, #8e44ad)';
+                }
+            }
+            
+            // Hitung parameter sistem
+            const mainCurrent = calculateCurrent(mainVoltage, true);
+            const tailCurrent = calculateCurrent(tailVoltage, false);
+            const mainPower = calculatePower(mainVoltage, mainCurrent);
+            const tailPower = calculatePower(tailVoltage, tailCurrent);
+            const mainRpm = calculateRpm(mainVoltage, true);
+            const tailRpm = calculateRpm(tailVoltage, false);
+            const ledCurrent = calculateLedCurrent();
+            const ledPower = calculateLedPower();
+            const totalDynamoPowerValue = mainPower + tailPower;
+            const totalPowerValue = totalDynamoPowerValue + ledPower;
+            
+            // Update tampilan parameter
+            inputMainVoltage.textContent = `${mainVoltage.toFixed(1)}V`;
+            inputTailVoltage.textContent = `${tailVoltage.toFixed(1)}V`;
+            currentMainValue.textContent = `${mainCurrent.toFixed(2)}A`;
+            currentTailValue.textContent = `${tailCurrent.toFixed(2)}A`;
+            powerMainValue.textContent = `${mainPower.toFixed(2)}W`;
+            powerTailValue.textContent = `${tailPower.toFixed(2)}W`;
+            rpmMainValue.textContent = mainRpm;
+            rpmTailValue.textContent = tailRpm;
+            ledCurrentValue.textContent = `${ledCurrent.toFixed(3)}A`;
+            totalDynamoPower.textContent = `${totalDynamoPowerValue.toFixed(2)}W`;
+            totalLedPower.textContent = `${ledPower.toFixed(2)}W`;
+            totalPower.textContent = `${totalPowerValue.toFixed(2)}W`;
+            
+            // Update visualisasi
+            updateHelicopterAnimation();
+            updateDynamoAnimation();
+            
+            // Update grafik perbandingan
+            updateComparisonChart();
+            
+            // Lanjutkan animasi jika sistem hidup
+            if (isPowerOn) {
+                requestAnimationFrame(updateSystem);
+            }
+        }
+        
+        // =========== FUNGSI KONTROL DAYA ===========
+        function togglePower() {
+            isPowerOn = !isPowerOn;
+            
+            if (isPowerOn) {
+                powerBtn.textContent = "MATIKAN SISTEM";
+                powerBtn.classList.add('off');
+                
+                // Aktifkan slider
+                mainRotorSlider.disabled = false;
+                tailRotorSlider.disabled = false;
+                resistanceSlider.disabled = false;
+                
+                // Jika tegangan masih 0, set ke nilai default
+                if (mainVoltage === 0) mainRotorSlider.value = 6.0;
+                if (tailVoltage === 0) tailRotorSlider.value = 3.0;
+                
+                // Mulai animasi sistem
+                updateSystem();
+            } else {
+                powerBtn.textContent = "HIDUPKAN SISTEM";
+                powerBtn.classList.remove('off');
+                
+                // Nonaktifkan slider
+                mainRotorSlider.disabled = true;
+                tailRotorSlider.disabled = true;
+                resistanceSlider.disabled = true;
+                
+                // Reset visualisasi
+                updateHelicopterAnimation();
+                updateDynamoAnimation();
+            }
+        }
+        
+        function resetSystem() {
+            isPowerOn = false;
+            mainRotorSlider.value = 0;
+            tailRotorSlider.value = 0;
+            resistanceSlider.value = 2.0;
+            batteryDynamoCapacity = 100;
+            batteryLedCapacity = 100;
+            mainRotorAngle = 0;
+            tailRotorAngle = 0;
+            mainDynamoAngle = 0;
+            tailDynamoAngle = 0;
+            
+            // Reset data grafik
+            voltageData = [];
+            rpmMainData = [];
+            rpmTailData = [];
+            powerMainData = [];
+            powerTailData = [];
+            
+            // Reset grafik
+            if (dualDynamoChart) {
+                dualDynamoChart.data.datasets[0].data = [0, 0, 0, 0];
+                dualDynamoChart.data.datasets[1].data = [0, 0, 0, 0];
+                dualDynamoChart.update();
+            }
+            
+            if (voltageRpmChart) {
+                voltageRpmChart.data.labels = [];
+                voltageRpmChart.data.datasets[0].data = [];
+                voltageRpmChart.data.datasets[1].data = [];
+                voltageRpmChart.update();
+            }
+            
+            if (powerVoltageChart) {
+                powerVoltageChart.data.datasets[0].data = [];
+                powerVoltageChart.data.datasets[1].data = [];
+                powerVoltageChart.update();
+            }
+            
+            // Reset tombol dan status
+            powerBtn.textContent = "HIDUPKAN SISTEM";
+            powerBtn.classList.remove('off');
+            
+            // Aktifkan slider (untuk memungkinkan pengaturan ulang)
+            mainRotorSlider.disabled = false;
+            tailRotorSlider.disabled = false;
+            resistanceSlider.disabled = false;
+            
+            // Update tampilan
+            updateSystem();
+        }
+        
+        // =========== EVENT LISTENERS ===========
+        powerBtn.addEventListener('click', togglePower);
+        resetBtn.addEventListener('click', resetSystem);
+        
+        mainRotorSlider.addEventListener('input', function() {
+            if (isPowerOn) updateSystem();
+        });
+        
+        tailRotorSlider.addEventListener('input', function() {
+            if (isPowerOn) updateSystem();
+        });
+        
+        resistanceSlider.addEventListener('input', function() {
+            if (isPowerOn) updateSystem();
+        });
+        
+        // =========== INISIALISASI SISTEM ===========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Buat jari-jari roda
+            createWheelSpokes('main-drive-wheel', 8);
+            createWheelSpokes('tail-drive-wheel', 6);
+            
+            // Inisialisasi grafik
+            initializeChart();
+            
+            // Mulai sistem
+            updateSystem();
+        });
+    </script>
+
+</body></html>
